@@ -5,24 +5,41 @@ namespace HTPI.Exercises
 -- 1.
 theorem Exercise_3_2_1a (P Q R : Prop)
     (h1 : P → Q) (h2 : Q → R) : P → R := by
+  assume h3 : P
+  have h4 : Q := h1 h3
+  show R from h2 h4
 
   done
 
 -- 2.
 theorem Exercise_3_2_1b (P Q R : Prop)
     (h1 : ¬R → (P → ¬Q)) : P → (Q → R) := by
+  assume h2 : P
+  assume h3 : Q
+  by_contra h4
 
+  have h5 : (P -> Not Q) := h1 h4
+  have h6 : Not Q := h5 h2
+  show False from h6 h3
   done
 
 -- 3.
 theorem Exercise_3_2_2a (P Q R : Prop)
     (h1 : P → Q) (h2 : R → ¬Q) : P → ¬R := by
+  assume h3 : P
+  have h4 : Q := h1 h3
+  contrapos at h2
+  show Not R from h2 h4
 
   done
 
 -- 4.
 theorem Exercise_3_2_2b (P Q : Prop)
     (h1 : P) : Q → ¬(Q → ¬P) := by
+  assume h2 : Q
+  by_contra h3
+  have h4 : Not P := h3 h2
+  show False from h4 h1
 
   done
 
@@ -32,6 +49,11 @@ theorem Exercise_3_3_1
     (U : Type) (P Q : Pred U) (h1 : ∃ (x : U), P x → Q x) :
     (∀ (x : U), P x) → ∃ (x : U), Q x := by
 
+  assume h2 : ∀ (x : U), P x
+  obtain (u : U) (h' : P u -> Q u) from h1
+  have h3 : P u := h2 u
+  have h4 : Q u := h' h3
+  apply Exists.intro u h4
   done
 
 -- 2.
