@@ -59,24 +59,53 @@ theorem Exercise_3_3_1
 -- 2.
 theorem Exercise_3_3_8 (U : Type) (F : Set (Set U)) (A : Set U)
     (h1 : A ∈ F) : A ⊆ ⋃₀ F := by
+  intro a
+  intro h2
+  define
+  apply Exists.intro A _
+  apply And.intro h1 h2
 
   done
 
 -- 3.
 theorem Exercise_3_3_9 (U : Type) (F : Set (Set U)) (A : Set U)
     (h1 : A ∈ F) : ⋂₀ F ⊆ A := by
+  intro a
+  intro h2
+  define at h2
+  have h' : _ := h2 A
+  show _ from h' h1
 
   done
 
 -- 4.
 theorem Exercise_3_3_10 (U : Type) (B : Set U) (F : Set (Set U))
     (h1 : ∀ (A : Set U), A ∈ F → B ⊆ A) : B ⊆ ⋂₀ F := by
+  intro a
+  intro h2
+  define
+  fix B' : Set U
+  intro h3
+  have h4 : _ := h1 B' h3
+  define at h4
+  show _ from h4 h2
 
   done
 
 -- 5.
 theorem Exercise_3_3_13 (U : Type)
     (F G : Set (Set U)) : F ⊆ G → ⋂₀ G ⊆ ⋂₀ F := by
+  intro h1
+  define at h1
+  define
+  fix a : U
+  intro h2
+  define at h2
+  define
+  fix B : Set U
+  intro h3
+  have h4 : _ := h1 h3
+  show _ from h2 B h4
 
   done
 
